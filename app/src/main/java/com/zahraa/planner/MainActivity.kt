@@ -10,6 +10,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebResourceRequest
+import java.util.zip.GZIPInputStream
 import java.io.ByteArrayInputStream
 import java.util.zip.GZIPInputStream
 
