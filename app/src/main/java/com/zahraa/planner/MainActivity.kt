@@ -4,11 +4,14 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Base64
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebResourceRequest
+import java.io.ByteArrayInputStream
+import java.util.zip.GZIPInputStream
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
@@ -42,7 +45,15 @@ class MainActivity : Activity() {
                 return true
             }
         }
-        val html = assets.open("index.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val encoded = listOf(
+            "index.html.gz.b64.part1",
+            "index.html.gz.b64.part2",
+            "index.html.gz.b64.part3"
+        ).joinToString("") { name ->
+            assets.open(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        }
+        val compressed = Base64.decode(encoded, Base64.DEFAULT)
+        val html = GZIPInputStream(ByteArrayInputStream(compressed)).bufferedReader(Charsets.UTF_8).use { it.readText() }
         webView.loadDataWithBaseURL("https://appassets.androidplatform.net/assets/", html, "text/html", "UTF-8", null)
     }
 
